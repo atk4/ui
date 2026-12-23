@@ -84,7 +84,7 @@ class DropdownCascade extends Dropdown
         $values = [];
         foreach ($model as $row) {
             if ($this->renderRowFunction) {
-                $res = ($this->renderRowFunction)($row);
+                $res = ($this->renderRowFunction)($row); // @phpstan-ignore arguments.count (https://github.com/phpstan/phpstan/issues/16096)
                 $values[] = [
                     'value' => $this->getApp()->uiPersistence->typecastAttributeSaveField($model->getIdField(), $row->getId()),
                     'text' => $res['title'],

@@ -852,7 +852,7 @@ class View extends AbstractView
     public function on(string $event, $selector = null, $action = null, array $defaults = []): ?JsExpressionable
     {
         // second argument may be omitted
-        if ($selector !== null && !is_string($selector) && ($action === null || is_array($action)) && $defaults === []) {
+        if ($selector !== null && !is_string($selector) && $defaults === []) {
             $defaults = $action ?? [];
             $action = $selector;
             $selector = null;

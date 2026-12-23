@@ -262,7 +262,7 @@ class Dropdown extends Input
     protected function _addCallBackRow($row, $key = null): void
     {
         if ($this->model !== null) {
-            $res = ($this->renderRowFunction)($row);
+            $res = ($this->renderRowFunction)($row); // @phpstan-ignore arguments.count (https://github.com/phpstan/phpstan/issues/16096)
             $this->_tItem->set('value', $this->getApp()->uiPersistence->typecastAttributeSaveField($this->model->getIdField(), $row->getId()));
         } else {
             $res = ($this->renderRowFunction)($row, $key);

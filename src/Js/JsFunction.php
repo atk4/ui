@@ -25,8 +25,8 @@ class JsFunction implements JsExpressionable
     public string $indent = '';
 
     /**
-     * @param list<string>                                             $args
-     * @param JsBlock|list<JsExpressionable|null>|array<string, mixed> $statements
+     * @param list<string> $args
+     * @param JsBlock|array<K of int|'preventDefault'|'stopPropagation'|'indent', (K is int ? JsExpressionable : (K is 'indent' ? string : bool))> $statements
      */
     public function __construct(array $args, $statements)
     {
@@ -38,8 +38,6 @@ class JsFunction implements JsExpressionable
             foreach ($statements as $key => $value) {
                 if (is_string($key)) {
                     $this->{$key} = $value;
-                    unset($statements[$key]);
-                } elseif ($value === null) { // TODO this should be not needed
                     unset($statements[$key]);
                 }
             }
