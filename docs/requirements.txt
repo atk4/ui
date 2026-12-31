@@ -9,4 +9,4 @@ sphinxcontrib-serializinghtml<=1.1.5
 sphinx-rtd-theme
 sphinxcontrib-phpdomain @ git+https://github.com/markstory/sphinxcontrib-phpdomain@6e244a1ac2
 myst-parser
-linkify-it-py
+linkify-it-py<3 # TODO fix warnings and allow any version
